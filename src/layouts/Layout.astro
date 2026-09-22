@@ -1,0 +1,135 @@
+---
+import "../styles/global.scss";
+import "lenis/dist/lenis.css";
+import { mapLink, site } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>;
+  robots?: string;
+}
+
+const { title, description, jsonLd, robots = "index, follow, max-image-preview:large" } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL("/ogp.jpg", Astro.site).href : "/ogp.jpg";
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#f7f7f5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={site.nameWithKana} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sign -サイン- のロゴ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Sign -サイン- のロゴ" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div class="progress" data-progress aria-hidden="true"></div>
+    <a class="skip" href="#main">本文へスキップ</a>
+    <header class="header" data-header>
+      <div class="header__inner wrap">
+        <a class="logo" href="/#top">Sign<span class="sr-only"> -サイン-</span></a>
+        <nav id="site-nav" class="nav" data-nav aria-label="ページ内">
+          <a href="#concept">コンセプト</a>
+          <a href="#space">空間</a>
+          <a href="#hours">営業</a>
+          <a href="#access">アクセス</a>
+          <div class="nav__meta">
+            <a href={site.phoneHref}>{site.phoneDisplay}</a>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+              <span class="sr-only">（新しいタブ）</span>
+            </a>
+          </div>
+        </nav>
+        <div class="header__end">
+          <a class="header__phone" href={site.phoneHref}>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+                d="M8 4.5h2.1l1.2 3.1-1.6 1a12 12 0 0 0 5.7 5.7l1-1.6 3.1 1.2V16a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 6 8.7 2 2 0 0 1 8 4.5z"
+              ></path>
+            </svg>
+            <span>{site.phoneDisplay}</span>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-nav-toggle
+            aria-label="メニューを開く"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <slot />
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div>
+          <p class="footer__logo">Sign</p>
+          <p class="footer__jp">— サイン —</p>
+        </div>
+        <address class="footer__address">
+          <span>〒{site.postalCode}</span>
+          <span>{site.addressLines[0]}</span>
+          <span>{site.addressLines[1]}</span>
+          <span>{site.station}</span>
+          <a href={site.phoneHref}>{site.phoneDisplay}</a>
+        </address>
+        <a class="footer__ig" href={site.instagram} target="_blank" rel="noopener noreferrer">
+          Instagram
+          <span class="sr-only">（新しいタブ）</span>
+        </a>
+      </div>
+      <div class="wrap">
+        <p class="footer__copy">
+          <a href={mapLink} target="_blank" rel="noopener noreferrer">Googleマップ</a>
+          <span aria-hidden="true">/</span>
+          © {year} {site.nameWithKana}
+        </p>
+      </div>
+    </footer>
+    <script>
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>

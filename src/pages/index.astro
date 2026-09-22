@@ -1,17 +1,380 @@
 ---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { mapLink, pageDescription, pageTitle, site } from "../data/site";
+import ceiling from "../assets/images/ceiling.jpg";
+import logo from "../assets/images/logo.jpg";
+import counter from "../assets/images/counter.jpg";
+import glasses from "../assets/images/glasses.jpg";
+import sofa from "../assets/images/sofa.jpg";
+import lamp from "../assets/images/lamp.jpg";
+import bottles from "../assets/images/bottles.jpg";
+import vase from "../assets/images/vase.jpg";
+import shell from "../assets/images/shell.jpg";
+import pampas from "../assets/images/pampas.jpg";
 
+const homeUrl = Astro.site ? new URL("/", Astro.site).href : undefined;
+const imageUrl = Astro.site ? new URL("/ogp.jpg", Astro.site).href : undefined;
+
+const business: Record<string, unknown> = {
+  "@type": "BarOrPub",
+  name: site.nameWithKana,
+  alternateName: ["Sign", "サイン"],
+  description: pageDescription,
+  telephone: "+81-985-74-5475",
+  hasMap: mapLink,
+  address: {
+    "@type": "PostalAddress",
+    postalCode: site.postalCode,
+    streetAddress: "中央通り8-13 パスタイムビル6F",
+    addressLocality: "宮崎市",
+    addressRegion: "宮崎県",
+    addressCountry: "JP",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "21:00",
+    closes: "03:00",
+  },
+  maximumAttendeeCapacity: 30,
+  sameAs: [site.instagram],
+};
+
+if (homeUrl) {
+  business["@id"] = `${homeUrl}#business`;
+  business.url = homeUrl;
+}
+
+if (imageUrl) {
+  business.image = imageUrl;
+  business.logo = imageUrl;
+}
+
+const jsonLd = homeUrl
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": `${homeUrl}#website`,
+          url: homeUrl,
+          name: site.nameWithKana,
+          inLanguage: "ja",
+          publisher: { "@id": `${homeUrl}#business` },
+        },
+        {
+          "@type": "WebPage",
+          "@id": homeUrl,
+          url: homeUrl,
+          name: pageTitle,
+          description: pageDescription,
+          inLanguage: "ja",
+          isPartOf: { "@id": `${homeUrl}#website` },
+          about: { "@id": `${homeUrl}#business` },
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: imageUrl,
+          },
+        },
+        business,
+      ],
+    }
+  : {
+      "@context": "https://schema.org",
+      ...business,
+    };
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero__copy">
+        <p class="eyebrow" data-hero-item>宮崎市中央通り</p>
+        <div class="hero__main">
+          <h1 data-hero-item>
+            <span class="hero__en">Sign</span>
+            <span class="hero__jp">— サイン —</span>
+          </h1>
+          <p class="hero__lead" data-hero-item>六階で迎える、静かな夜。</p>
+          <ul class="hero__facts" data-hero-item>
+            <li>
+              <span>営業</span>
+              <strong>{site.hours}</strong>
+            </li>
+            <li>
+              <span>最寄り</span>
+              <strong>宮崎駅 徒歩18分</strong>
+            </li>
+            <li>
+              <span>席数</span>
+              <strong>{site.seats}</strong>
+            </li>
+          </ul>
+          <a class="scroll-hint" href="#concept" data-hero-item>
+            コンセプトを見る
+            <span class="scroll-hint__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+      <figure class="frame hero__visual" data-hero-visual>
+        <Image
+          src={ceiling}
+          alt="パンパスグラスの照明が下がる、夜の窓際の席"
+          layout="full-width"
+          sizes="(min-width: 900px) 46vw, 100vw"
+          quality={86}
+          priority
+        />
+        <figcaption>窓辺の席</figcaption>
+      </figure>
+    </section>
+
+    <section class="section concept" id="concept">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index">01</p>
+          <div>
+            <p class="section-head__en">Concept</p>
+            <h2>六階に、灯る。</h2>
+          </div>
+        </header>
+        <div class="concept__grid">
+          <div class="brand-mark" data-reveal>
+            <Image
+              src={logo}
+              alt="Sign -サイン- のロゴ。グレーの羽根を背にした文字"
+              layout="full-width"
+              sizes="(min-width: 900px) 420px, 88vw"
+              quality={86}
+            />
+          </div>
+          <div class="prose" data-reveal>
+            <p>宮崎市中央通り、パスタイムビルの6階にあります。</p>
+            <p>21時から3時まで。平日も、土日祝も、同じ時間に開いているバーです。</p>
+            <p>
+              パンパスグラスとシェルの照明。カウンターと、窓際のソファ。話し声がほどける距離で、夜を過ごす店です。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section space" id="space">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index">02</p>
+          <div>
+            <p class="section-head__en">Space</p>
+            <h2>店内</h2>
+            <p class="section-head__lead">カウンター、窓際の席、照明。夜の店内です。</p>
+          </div>
+        </header>
+
+        <figure class="shot beat" data-reveal>
+          <div class="shot__media shot__media--wide pos-counter">
+            <Image
+              src={counter}
+              alt="長いカウンターと淡い色の椅子。シェルの照明が並ぶ"
+              layout="full-width"
+              sizes="(min-width: 900px) 88vw, 100vw"
+              quality={80}
+            />
+          </div>
+          <figcaption>カウンター</figcaption>
+        </figure>
+
+        <div class="split beat">
+          <div class="space__note" data-reveal>
+            <p class="section-head__en">Detail</p>
+            <p class="space__note-title">光のかたち</p>
+            <p>パンパスグラス、シェル、アーチのランプ。店内の照明は、夜に合わせてやわらかく落ちています。</p>
+          </div>
+          <figure class="shot" data-reveal>
+            <div class="shot__media shot__media--portrait pos-pampas">
+              <Image
+                src={pampas}
+                alt="パンパスグラスをあしらった照明"
+                layout="full-width"
+                sizes="(min-width: 900px) 42vw, 100vw"
+                quality={80}
+              />
+            </div>
+          </figure>
+        </div>
+
+        <div class="pair beat" data-reveal>
+          <figure class="shot">
+            <div class="shot__media shot__media--glasses">
+              <Image
+                src={glasses}
+                alt="棚から吊り下げられたグラス"
+                layout="full-width"
+                sizes="(min-width: 900px) 40vw, 100vw"
+                quality={80}
+              />
+            </div>
+          </figure>
+          <figure class="shot">
+            <div class="shot__media shot__media--sofa pos-sofa">
+              <Image
+                src={sofa}
+                alt="カーブした黒いソファと、夜の街が見える窓"
+                layout="full-width"
+                sizes="(min-width: 900px) 52vw, 100vw"
+                quality={80}
+              />
+            </div>
+          </figure>
+          <p class="shot-label">窓際の席</p>
+        </div>
+
+        <figure class="shot shot--aside beat" data-reveal>
+          <div class="shot__media shot__media--portrait pos-vase">
+            <Image
+              src={vase}
+              alt="白い花器に活けたパンパスグラスと、壁の額"
+              layout="full-width"
+              sizes="(min-width: 900px) 420px, 100vw"
+              quality={80}
+            />
+          </div>
+          <figcaption>パンパスグラス</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hours" id="hours">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index">03</p>
+          <div>
+            <p class="section-head__en">Hours</p>
+            <h2>営業時間</h2>
+          </div>
+        </header>
+        <ul class="hours__grid" data-reveal>
+          <li>
+            <h3>営業時間</h3>
+            <p class="hours__value">{site.hours}</p>
+            <p class="hours__sub">{site.hoursNote}</p>
+          </li>
+          <li>
+            <h3>定休日</h3>
+            <p class="hours__value">{site.closed}</p>
+            <p class="hours__sub">来店前にお電話を</p>
+          </li>
+          <li>
+            <h3>席数</h3>
+            <p class="hours__value">{site.seats}</p>
+            <p class="hours__sub">カウンターとソファ</p>
+          </li>
+        </ul>
+        <p class="hours__note" data-reveal>
+          平日・土日祝ともに {site.hours} です。定休日は不定休のため、ご来店の前にお電話でご確認ください。
+        </p>
+        <figure class="shot shot--shelf" data-reveal>
+          <div class="shot__media shot__media--shelf pos-bottles">
+            <Image
+              src={bottles}
+              alt="棚に並んだボトルとグリーン"
+              layout="full-width"
+              sizes="(min-width: 900px) 460px, 100vw"
+              quality={80}
+            />
+          </div>
+          <figcaption>棚</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="interlude" aria-label="ランプ">
+      <div class="wrap">
+        <figure class="shot shot--lamp" data-reveal>
+          <div class="shot__media shot__media--portrait pos-lamp">
+            <Image
+              src={lamp}
+              alt="壁際に置かれたアーチ型のガラスランプ"
+              layout="full-width"
+              sizes="(min-width: 900px) 480px, 100vw"
+              quality={80}
+            />
+          </div>
+          <figcaption>ランプ</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section access" id="access">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index">04</p>
+          <div>
+            <p class="section-head__en">Access</p>
+            <h2>アクセス</h2>
+          </div>
+        </header>
+        <div class="access__grid">
+          <div class="access__lead" data-reveal>
+            <p class="access__when">
+              {site.hours}
+              <span>{site.closed}</span>
+            </p>
+            <a class="phone-display" href={site.phoneHref}>{site.phoneDisplay}</a>
+            <p class="access__note">お問い合わせは、お電話にてお願いします。</p>
+            <a class="link" href={site.instagram} target="_blank" rel="noopener noreferrer">
+              {site.instagramHandle}
+              <span class="sr-only">（新しいタブ）</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+                <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                <circle cx="16.6" cy="7.4" r="0.7" fill="currentColor"></circle>
+              </svg>
+            </a>
+          </div>
+          <address class="place" data-reveal>
+            <p class="place__floor">6F</p>
+            <p class="place__building">パスタイムビル</p>
+            <p class="place__street">〒{site.postalCode}　宮崎県宮崎市中央通り8-13</p>
+            <p class="place__walk">{site.station}</p>
+            <a class="link" href={mapLink} target="_blank" rel="noopener noreferrer">
+              Googleマップで開く
+              <span class="sr-only">（新しいタブ）</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </address>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="シェルの照明">
+      <div class="wrap">
+        <figure class="shot shot--shell" data-reveal>
+          <div class="shot__media shot__media--shell pos-shell">
+            <Image
+              src={shell}
+              alt="貝殻をつないだ照明のクローズアップ"
+              layout="full-width"
+              sizes="(min-width: 900px) 860px, 100vw"
+              quality={80}
+            />
+          </div>
+          <figcaption>シェルの照明</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="social" aria-label="Instagram">
+      <div class="wrap" data-reveal>
+        <p class="section-head__en">Instagram</p>
+        <a class="social__handle" href={site.instagram} target="_blank" rel="noopener noreferrer">
+          {site.instagramHandle}
+          <span class="sr-only">（新しいタブ）</span>
+        </a>
+        <p class="social__text">店の様子は、Instagramでもご覧いただけます。</p>
+      </div>
+    </section>
+  </main>
+</Layout>

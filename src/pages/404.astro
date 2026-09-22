@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+---
+
+<Layout
+  title={`ページが見つかりません｜${site.nameWithKana}`}
+  description="お探しのページは見つかりませんでした。Sign -サイン- のトップページからご覧ください。"
+  robots="noindex, follow"
+>
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-head__index">404</p>
+          <div>
+            <p class="section-head__en">Not found</p>
+            <h1>ページが見つかりません</h1>
+            <p class="section-head__lead">アドレスをご確認いただくか、トップページからお探しください。</p>
+            <p class="section-head__lead">
+              <a class="link" href="/">トップページへ</a>
+            </p>
+          </div>
+        </header>
+      </div>
+    </section>
+  </main>
+</Layout>
