@@ -13,6 +13,7 @@ import vase from "../assets/images/vase.jpg";
 import shell from "../assets/images/shell.jpg";
 import pampas from "../assets/images/pampas.jpg";
 
+const photoSizes = "(min-width: 900px) min(44vw, 690px), (min-width: 500px) 92vw, calc(100vw - 40px)";
 const homeUrl = Astro.site ? new URL("/", Astro.site).href : undefined;
 const imageUrl = Astro.site ? new URL("/ogp.jpg", Astro.site).href : undefined;
 
@@ -117,12 +118,12 @@ const jsonLd = homeUrl
           </a>
         </div>
       </div>
-      <figure class="frame hero__visual" data-hero-visual>
+      <figure class="hero__visual" data-hero-visual>
         <Image
           src={ceiling}
           alt="パンパスグラスの照明が下がる、夜の窓際の席"
           layout="full-width"
-          sizes="(min-width: 900px) 46vw, 100vw"
+          sizes={photoSizes}
           quality={86}
           priority
         />
@@ -172,12 +173,12 @@ const jsonLd = homeUrl
         </header>
 
         <figure class="shot beat" data-reveal>
-          <div class="shot__media shot__media--wide pos-counter">
+          <div class="shot__media pos-counter">
             <Image
               src={counter}
               alt="長いカウンターと淡い色の椅子。シェルの照明が並ぶ"
               layout="full-width"
-              sizes="(min-width: 900px) 88vw, 100vw"
+              sizes={photoSizes}
               quality={80}
             />
           </div>
@@ -191,12 +192,12 @@ const jsonLd = homeUrl
             <p>パンパスグラス、シェル、アーチのランプ。店内の照明は、夜に合わせてやわらかく落ちています。</p>
           </div>
           <figure class="shot" data-reveal>
-            <div class="shot__media shot__media--portrait pos-pampas">
+            <div class="shot__media pos-pampas">
               <Image
                 src={pampas}
                 alt="パンパスグラスをあしらった照明"
                 layout="full-width"
-                sizes="(min-width: 900px) 42vw, 100vw"
+                sizes={photoSizes}
                 quality={80}
               />
             </div>
@@ -205,23 +206,23 @@ const jsonLd = homeUrl
 
         <div class="pair beat" data-reveal>
           <figure class="shot">
-            <div class="shot__media shot__media--glasses">
+            <div class="shot__media">
               <Image
                 src={glasses}
                 alt="棚から吊り下げられたグラス"
                 layout="full-width"
-                sizes="(min-width: 900px) 40vw, 100vw"
+                sizes={photoSizes}
                 quality={80}
               />
             </div>
           </figure>
           <figure class="shot">
-            <div class="shot__media shot__media--sofa pos-sofa">
+            <div class="shot__media pos-sofa">
               <Image
                 src={sofa}
                 alt="カーブした黒いソファと、夜の街が見える窓"
                 layout="full-width"
-                sizes="(min-width: 900px) 52vw, 100vw"
+                sizes={photoSizes}
                 quality={80}
               />
             </div>
@@ -230,12 +231,12 @@ const jsonLd = homeUrl
         </div>
 
         <figure class="shot shot--aside beat" data-reveal>
-          <div class="shot__media shot__media--portrait pos-vase">
+          <div class="shot__media pos-vase">
             <Image
               src={vase}
               alt="白い花器に活けたパンパスグラスと、壁の額"
               layout="full-width"
-              sizes="(min-width: 900px) 420px, 100vw"
+              sizes={photoSizes}
               quality={80}
             />
           </div>
@@ -274,12 +275,12 @@ const jsonLd = homeUrl
           平日・土日祝ともに {site.hours} です。定休日は不定休のため、ご来店の前にお電話でご確認ください。
         </p>
         <figure class="shot shot--shelf" data-reveal>
-          <div class="shot__media shot__media--shelf pos-bottles">
+          <div class="shot__media pos-bottles">
             <Image
               src={bottles}
               alt="棚に並んだボトルとグリーン"
               layout="full-width"
-              sizes="(min-width: 900px) 460px, 100vw"
+              sizes={photoSizes}
               quality={80}
             />
           </div>
@@ -290,13 +291,13 @@ const jsonLd = homeUrl
 
     <section class="interlude" aria-label="ランプ">
       <div class="wrap">
-        <figure class="shot shot--lamp" data-reveal>
-          <div class="shot__media shot__media--portrait pos-lamp">
+        <figure class="shot" data-reveal>
+          <div class="shot__media pos-lamp">
             <Image
               src={lamp}
               alt="壁際に置かれたアーチ型のガラスランプ"
               layout="full-width"
-              sizes="(min-width: 900px) 480px, 100vw"
+              sizes={photoSizes}
               quality={80}
             />
           </div>
@@ -352,12 +353,12 @@ const jsonLd = homeUrl
     <section class="closing" aria-label="シェルの照明">
       <div class="wrap">
         <figure class="shot shot--shell" data-reveal>
-          <div class="shot__media shot__media--shell pos-shell">
+          <div class="shot__media pos-shell">
             <Image
               src={shell}
               alt="貝殻をつないだ照明のクローズアップ"
               layout="full-width"
-              sizes="(min-width: 900px) 860px, 100vw"
+              sizes={photoSizes}
               quality={80}
             />
           </div>
