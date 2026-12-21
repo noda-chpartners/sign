@@ -7,6 +7,12 @@ const publicUrl = process.env.SITE || business.url;
 
 // https://astro.build/config
 export default defineConfig({
-  site: publicUrl || undefined,
-  integrations: publicUrl ? [sitemap()] : [],
+  site: publicUrl,
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      changefreq: 'weekly',
+      lastmod: new Date(),
+    }),
+  ],
 });

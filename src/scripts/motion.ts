@@ -96,7 +96,7 @@ sections.forEach((section) => {
     end: "bottom 42%",
     onToggle: (self) => {
       const link = document.querySelector<HTMLAnchorElement>(
-        `[data-nav] > a[href="#${section.id}"]`,
+        `[data-nav] > a[href="#${section.id}"], [data-nav] > a[href="/#${section.id}"]`,
       );
       link?.classList.toggle("is-active", self.isActive);
     },

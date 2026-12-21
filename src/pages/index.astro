@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { mapLink, pageDescription, pageTitle, site } from "../data/site";
+import { faqs, mapLink, pageDescription, pageTitle, site, siteOrigin } from "../data/site";
 import ceiling from "../assets/images/ceiling.jpg";
 import logo from "../assets/images/logo.jpg";
 import counter from "../assets/images/counter.jpg";
@@ -14,77 +14,101 @@ import shell from "../assets/images/shell.jpg";
 import pampas from "../assets/images/pampas.jpg";
 
 const photoSizes = "(min-width: 900px) min(44vw, 690px), (min-width: 500px) 92vw, calc(100vw - 40px)";
-const homeUrl = Astro.site ? new URL("/", Astro.site).href : undefined;
-const imageUrl = Astro.site ? new URL("/ogp.jpg", Astro.site).href : undefined;
+const origin = siteOrigin(Astro.site);
+const homeUrl = `${origin}/`;
+const imageUrl = `${origin}/ogp.jpg`;
 
-const business: Record<string, unknown> = {
-  "@type": "BarOrPub",
-  name: site.nameWithKana,
-  alternateName: ["Sign", "サイン"],
-  description: pageDescription,
-  telephone: "+81-985-74-5475",
-  hasMap: mapLink,
-  address: {
-    "@type": "PostalAddress",
-    postalCode: site.postalCode,
-    streetAddress: "中央通り8-13 パスタイムビル6F",
-    addressLocality: "宮崎市",
-    addressRegion: "宮崎県",
-    addressCountry: "JP",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "21:00",
-    closes: "03:00",
-  },
-  maximumAttendeeCapacity: 30,
-  sameAs: [site.instagram],
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      url: homeUrl,
+      name: site.nameWithKana,
+      alternateName: ["Sign", "サイン"],
+      inLanguage: "ja",
+      publisher: { "@id": `${homeUrl}#business` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": homeUrl,
+      url: homeUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: "ja",
+      isPartOf: { "@id": `${homeUrl}#website` },
+      about: { "@id": `${homeUrl}#business` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: imageUrl,
+        width: 1200,
+        height: 630,
+      },
+    },
+    {
+      "@type": "BarOrPub",
+      "@id": `${homeUrl}#business`,
+      name: site.nameWithKana,
+      alternateName: ["Sign", "サイン", "スナック Sign", "スナックサイン"],
+      description: pageDescription,
+      url: homeUrl,
+      image: imageUrl,
+      logo: imageUrl,
+      telephone: site.telephone,
+      hasMap: mapLink,
+      address: {
+        "@type": "PostalAddress",
+        postalCode: site.postalCode,
+        streetAddress: site.streetAddress,
+        addressLocality: "宮崎市",
+        addressRegion: "宮崎県",
+        addressCountry: "JP",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: site.latitude,
+        longitude: site.longitude,
+      },
+      areaServed: {
+        "@type": "City",
+        name: "宮崎市",
+      },
+      openingHours: "Mo-Su 21:00-03:00",
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "21:00",
+        closes: "03:00",
+      },
+      maximumAttendeeCapacity: 30,
+      currenciesAccepted: "JPY",
+      publicAccess: true,
+      sameAs: [site.instagram],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: site.telephone,
+        contactType: "customer service",
+        areaServed: "JP",
+        availableLanguage: ["Japanese"],
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${homeUrl}#faq`,
+      url: `${homeUrl}#faq`,
+      isPartOf: { "@id": `${homeUrl}#website` },
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
 };
-
-if (homeUrl) {
-  business["@id"] = `${homeUrl}#business`;
-  business.url = homeUrl;
-}
-
-if (imageUrl) {
-  business.image = imageUrl;
-  business.logo = imageUrl;
-}
-
-const jsonLd = homeUrl
-  ? {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": `${homeUrl}#website`,
-          url: homeUrl,
-          name: site.nameWithKana,
-          inLanguage: "ja",
-          publisher: { "@id": `${homeUrl}#business` },
-        },
-        {
-          "@type": "WebPage",
-          "@id": homeUrl,
-          url: homeUrl,
-          name: pageTitle,
-          description: pageDescription,
-          inLanguage: "ja",
-          isPartOf: { "@id": `${homeUrl}#website` },
-          about: { "@id": `${homeUrl}#business` },
-          primaryImageOfPage: {
-            "@type": "ImageObject",
-            url: imageUrl,
-          },
-        },
-        business,
-      ],
-    }
-  : {
-      "@context": "https://schema.org",
-      ...business,
-    };
 ---
 
 <Layout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
@@ -96,12 +120,17 @@ const jsonLd = homeUrl
           <h1 data-hero-item>
             <span class="hero__en">Sign</span>
             <span class="hero__jp">— サイン —</span>
+            <span class="sr-only">宮崎市中央通りパスタイムビル6Fのバー</span>
           </h1>
           <p class="hero__lead" data-hero-item>六階で迎える、静かな夜。</p>
           <ul class="hero__facts" data-hero-item>
             <li>
               <span>営業</span>
-              <strong>{site.hours}</strong>
+              <strong>
+                <time datetime="21:00">21:00</time>
+                {" – "}
+                <time datetime="03:00">3:00</time>
+              </strong>
             </li>
             <li>
               <span>最寄り</span>
@@ -151,11 +180,12 @@ const jsonLd = homeUrl
             />
           </div>
           <div class="prose" data-reveal>
-            <p>宮崎市中央通り、パスタイムビルの6階にあります。</p>
-            <p>21時から3時まで。平日も、土日祝も、同じ時間に開いているバーです。</p>
+            <p>宮崎市中央通り、パスタイムビルの6階にあるバーです。</p>
+            <p>21時から3時まで。平日も、土日祝も、同じ時間に開いています。</p>
             <p>
               パンパスグラスとシェルの照明。カウンターと、窓際のソファ。話し声がほどける距離で、夜を過ごす店です。
             </p>
+            <p>宮崎駅から徒歩18分。ご来店の際は、パスタイムビル6階へお越しください。</p>
           </div>
         </div>
       </div>
@@ -257,7 +287,11 @@ const jsonLd = homeUrl
         <ul class="hours__grid" data-reveal>
           <li>
             <h3>営業時間</h3>
-            <p class="hours__value">{site.hours}</p>
+            <p class="hours__value">
+              <time datetime="21:00">21:00</time>
+              {" – "}
+              <time datetime="03:00">3:00</time>
+            </p>
             <p class="hours__sub">{site.hoursNote}</p>
           </li>
           <li>
@@ -347,6 +381,28 @@ const jsonLd = homeUrl
             </a>
           </address>
         </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index">05</p>
+          <div>
+            <p class="section-head__en">Faq</p>
+            <h2>よくある質問</h2>
+          </div>
+        </header>
+        <dl class="faq__list" data-reveal>
+          {
+            faqs.map((item) => (
+              <div class="faq__item">
+                <dt>{item.question}</dt>
+                <dd>{item.answer}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </section>
 

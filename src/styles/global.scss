@@ -796,6 +796,33 @@ main {
   padding-top: 28px;
 }
 
+.faq__list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__item dt {
+  font-family: var(--mincho);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+.faq__item dd {
+  max-width: 40em;
+  margin: 10px 0 0;
+  color: var(--body);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+}
+
 .social {
   padding-block: clamp(80px, 10vw, 120px);
   background: var(--mist);

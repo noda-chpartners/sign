@@ -1,7 +1,7 @@
 ---
 import "../styles/global.scss";
 import "lenis/dist/lenis.css";
-import { mapLink, site } from "../data/site";
+import { mapLink, site, siteOrigin } from "../data/site";
 
 interface Props {
   title: string;
@@ -11,9 +11,12 @@ interface Props {
 }
 
 const { title, description, jsonLd, robots = "index, follow, max-image-preview:large" } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImage = Astro.site ? new URL("/ogp.jpg", Astro.site).href : "/ogp.jpg";
+const origin = siteOrigin(Astro.site);
+const indexable = !robots.startsWith("noindex");
+const canonical = indexable ? new URL(Astro.url.pathname, `${origin}/`).href : undefined;
+const ogImage = `${origin}/ogp.jpg`;
 const year = new Date().getFullYear();
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 
 <!doctype html>
@@ -26,9 +29,16 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <link rel="alternate" hreflang="ja" href={canonical} />}
+    {canonical && <link rel="alternate" hreflang="x-default" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href={`${origin}/sitemap-index.xml`} />
     <meta name="theme-color" content="#f7f7f5" />
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="author" content={site.nameWithKana} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content={site.nameWithKana} />
@@ -36,6 +46,8 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sign -サイン- のロゴ" />
@@ -44,13 +56,14 @@ const year = new Date().getFullYear();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="Sign -サイン- のロゴ" />
+    <meta name="google-site-verification" content="W6X3cwCqNwAUejsnK3WonJ1538dIruj4tj0PKa2gu5U" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+    {jsonLdText && <script type="application/ld+json" is:inline set:html={jsonLdText} />}
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
@@ -60,12 +73,12 @@ const year = new Date().getFullYear();
     <a class="skip" href="#main">本文へスキップ</a>
     <header class="header" data-header>
       <div class="header__inner wrap">
-        <a class="logo" href="/#top">Sign<span class="sr-only"> -サイン-</span></a>
+        <a class="logo" href="/">Sign<span class="sr-only"> -サイン-</span></a>
         <nav id="site-nav" class="nav" data-nav aria-label="ページ内">
-          <a href="#concept">コンセプト</a>
-          <a href="#space">空間</a>
-          <a href="#hours">営業</a>
-          <a href="#access">アクセス</a>
+          <a href="/#concept">コンセプト</a>
+          <a href="/#space">空間</a>
+          <a href="/#hours">営業</a>
+          <a href="/#access">アクセス</a>
           <div class="nav__meta">
             <a href={site.phoneHref}>{site.phoneDisplay}</a>
             <a href={site.instagram} target="_blank" rel="noopener noreferrer">
