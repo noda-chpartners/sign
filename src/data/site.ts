@@ -26,10 +26,10 @@ export const site = {
 
 export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 
-export const pageTitle = "Sign -サイン-｜宮崎市中央通りパスタイムビル6Fのバー";
+export const pageTitle = "Sign -サイン-｜宮崎市中央通りパスタイムビル6Fのスナック";
 
 export const pageDescription =
-  "宮崎市中央通り、パスタイムビル6Fのバー Sign -サイン-。21時から翌3時まで営業、30席、不定休。宮崎駅から徒歩18分。ご来店前に 0985 74 5475 へお電話ください。";
+  "宮崎市中央通り、パスタイムビル6Fのスナック Sign -サイン-。21時から翌3時まで営業、30席、不定休。宮崎駅から徒歩18分。ご来店前に 0985 74 5475 へお電話ください。";
 
 export const faqs = [
   {
